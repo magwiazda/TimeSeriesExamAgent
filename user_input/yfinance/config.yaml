@@ -1,0 +1,28 @@
+basepath: ./datasets/yfinance
+
+# Data source options
+use_sp500: true  # If true, loads all S&P 500 tickers from Wikipedia
+
+# tickers:  # Custom ticker list (used if use_sp500 is false)
+#   - AAPL
+#   - GOOGL
+#   - MSFT
+#   - TSLA
+#   - AMZN
+#   - META
+#   - NVDA
+#   - NFLX
+#   - AMD
+#   - INTC
+
+# Data filtering options
+exclude_tickers:  # Tickers to exclude (optional)
+  - "BRK.B"  # Berkshire Hathaway Class B
+  - "BF.B"   # Brown-Forman Class B
+
+# Data loading parameters
+period: "max"  # Period to download (1d, 5d, 1mo, 3mo, 6mo, 1y, 2y, 5y, 10y, ytd, max)
+interval: "1d"  # Data interval (1m, 2m, 5m, 15m, 30m, 60m, 90m, 1h, 1d, 5d, 1wk, 1mo, 3mo)
+
+# Cache settings
+metadata_cache_file: "yfinance_metadata.csv"  # Path to save/load ticker info cache

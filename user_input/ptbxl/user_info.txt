@@ -1,0 +1,94 @@
+I want to create time series exam testing model understanding of ecg signals.
+
+To load the data, use the provided user_dataset object.  Use its method query: def query(self, ecg_id: int) -> np.ndarray:
+
+The PTB-XL ECG dataset is a large dataset of 21799 clinical 12-lead ECGs from 18869 patients
+of 10 second length. The raw waveform data was annotated by up to two cardiologists, who assigned
+potentially multiple ECG statements to each record. The in total 71 different ECG statements conform
+to the SCP-ECG standard and cover diagnostic, form, and rhythm statements. The dataset is complemented by extensive metadata on demographics, infarction characteristics, likelihoods for diagnostic ECG statements as well as annotated signal properties.
+
+You can focus some of the questions around those scp codes:
+
+NDT	non-diagnostic T abnormalities
+NST_	non-specific ST changes
+DIG	digitalis-effect
+LNGQT	long QT-interval
+NORM	normal ECG
+IMI	inferior myocardial infarction
+ASMI	anteroseptal myocardial infarction
+LVH	left ventricular hypertrophy
+LAFB	left anterior fascicular block
+ISC_	non-specific ischemic
+IRBBB	incomplete right bundle branch block
+1AVB	first degree AV block
+IVCD	non-specific intraventricular conduction disturbance (block)
+ISCAL	ischemic in anterolateral leads
+CRBBB	complete right bundle branch block
+CLBBB	complete left bundle branch block
+ILMI	inferolateral myocardial infarction
+LAO/LAE	left atrial overload/enlargement
+AMI	anterior myocardial infarction
+ALMI	anterolateral myocardial infarction
+ISCIN	ischemic in inferior leads
+INJAS	subendocardial injury in anteroseptal leads
+LMI	lateral myocardial infarction
+ISCIL	ischemic in inferolateral leads
+LPFB	left posterior fascicular block
+ISCAS	ischemic in anteroseptal leads
+INJAL	subendocardial injury in anterolateral leads
+ISCLA	ischemic in lateral leads
+RVH	right ventricular hypertrophy
+ANEUR	ST-T changes compatible with ventricular aneurysm
+RAO/RAE	right atrial overload/enlargement
+EL	electrolytic disturbance or drug (former EDIS)
+WPW	Wolf-Parkinson-White syndrome
+ILBBB	incomplete left bundle branch block
+IPLMI	inferoposterolateral myocardial infarction
+ISCAN	ischemic in anterior leads
+IPMI	inferoposterior myocardial infarction
+SEHYP	septal hypertrophy
+INJIN	subendocardial injury in inferior leads
+INJLA	subendocardial injury in lateral leads
+PMI	posterior myocardial infarction
+3AVB	third degree AV block
+INJIL	subendocardial injury in inferolateral leads
+2AVB	second degree AV block
+ABQRS	abnormal QRS
+PVC	ventricular premature complex
+STD_	non-specific ST depression
+VCLVH	voltage criteria (QRS) for left ventricular hypertrophy
+QWAVE	Q waves present
+LOWT	low amplitude T-waves
+NT_	non-specific T-wave changes
+PAC	atrial premature complex
+LPR	prolonged PR interval
+INVT	inverted T-waves
+LVOLT	low QRS voltages in the frontal and horizontal leads
+HVOLT	high QRS voltage
+TAB_	T-wave abnormality
+STE_	non-specific ST elevation
+PRC(S)	premature complex(es)
+SR	sinus rhythm
+AFIB	atrial fibrillation
+STACH	sinus tachycardia
+SARRH	sinus arrhythmia
+SBRAD	sinus bradycardia
+PACE	normal functioning artificial pacemaker
+SVARR	supraventricular arrhythmia
+BIGU	bigeminal pattern (unknown origin, SV or Ventricular)
+AFLT	atrial flutter
+SVTAC	supraventricular tachycardia
+PSVT	paroxysmal supraventricular tachycardia
+TRIGU	trigeminal pattern (unknown origin, SV or Ventricular)
+
+The DataFrame contains an scp_codes column, where each entry is an already usable python dict.
+When referring to an abnormality, use only those code keys whose probability is greater than 75. A probability of zero does not necessarily mean the absence of that characteristic — it means there is no data available about its probability. Try to focus your questions and answers as much as possible on the abnormalities present in the dataset. 
+Try to do as many questions as you can with some specific abnormalities as a correct answer and not only "normal". Try to focus concepts also around the abnormalities (but dont write concepts in forms of questions pls)
+
+Dont write in the question descrption what is in timeseries like here: - question: Analyze this Lead II ECG recording for pacemaker function. Regular pacing
+    spikes are visible before each QRS complex with consistent capture and appropriate
+    rate. What device-related finding is present?. Dont do that like here. Make sure that the question cannot be answer withoout timeseries - it is very important. We dont want llms to be able to guess the answer easily.
+
+Please frame you questions in a way that it is easy to understand for ecg specialists (adjust your language to them).
+
+Please dont mention specific leads in questions

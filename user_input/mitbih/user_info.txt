@@ -1,0 +1,55 @@
+I want to create time series exam testing model understanding of heart beats from ecg signals.
+
+To load the data, use the provided user_dataset object.
+
+The Arrhythmia Database contains signle heart beats excerpts of two-channel ambulatory ECG recordings.
+
+The recordings were digitized at 360 samples per second per channel with 11-bit resolution over a 10 mV range. Two or more cardiologists independently annotated each record; disagreements were resolved to obtain the computer-readable reference annotations for each beat (approximately 110,000 annotations in all) included with the database. 
+
+Take into account that the timeseries that you will be provided will be only one specific peak. concepts should be about this given beats annotation!!! , but only the one which we can get from one beat. Make sure that your questions can be answer by specialists by just looking at plots. Use in your questions the labels below:
+Beat annotations:
+Code		Description
+N		Normal beat (displayed as "·" by the PhysioBank ATM, LightWAVE, pschart, and psfd)
+L		Left bundle branch block beat
+R		Right bundle branch block beat
+B		Bundle branch block beat (unspecified)
+A		Atrial premature beat
+a		Aberrated atrial premature beat
+J		Nodal (junctional) premature beat
+S		Supraventricular premature or ectopic beat (atrial or nodal)
+V		Premature ventricular contraction
+r		R-on-T premature ventricular contraction
+F		Fusion of ventricular and normal beat
+e		Atrial escape beat
+j		Nodal (junctional) escape beat
+n		Supraventricular escape beat (atrial or nodal)
+E		Ventricular escape beat
+/		Paced beat
+f		Fusion of paced and normal beat
+Q		Unclassifiable beat
+?		Beat not classified during learning
+
+Non-beat annotations:
+Code		Description
+[		Start of ventricular flutter/fibrillation
+!		Ventricular flutter wave
+]		End of ventricular flutter/fibrillation
+x		Non-conducted P-wave (blocked APC)
+(		Waveform onset
+)		Waveform end
+p		Peak of P-wave
+t		Peak of T-wave
+u		Peak of U-wave
+`		PQ junction
+'		J-point
+^		(Non-captured) pacemaker artifact
+|		Isolated QRS-like artifact [1]
+~		Change in signal quality [1]
++		Rhythm change [2]
+s		ST segment change [2]
+T		T-wave change [2]
+*		Systole
+D		Diastole
+=		Measurement annotation [2]
+"		Comment annotation [2]
+@		Link to external data [3]

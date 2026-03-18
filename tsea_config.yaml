@@ -1,0 +1,35 @@
+# Automate Exam Generator – configuration file
+# All fields here can be overridden by the corresponding CLI flag.
+# Run: python exam_agent.py --config config.yaml [--<flag> <value> ...]
+
+# --- LLM roles ---
+generator_llm: "anthropic/claude-sonnet-4-20250514"  # LLM used to generate exam questions
+verifier_llm: "gpt-4o"            # LLM used to verify / quality-check questions
+student_llms:                     # One or more LLMs that answer the exam
+  - "gpt-4o-mini"
+  - "gpt-4o"
+concept_llm: "gpt-4o"             # LLM for RAG-based concept retrieval (null = disabled)
+
+# --- Exam settings ---
+exam_type: "ECG"                  # Domain / type of exam
+dataset_name: "ptbxl"             # Dataset to draw time-series samples from
+num_questions: 1                  # Number of questions per exam
+num_templates: 3                  # Number of existing question templates to seed generation
+new_templates_every_question: true  # Resample templates for each question independently
+max_attempts: 3                   # Max generation retries per question before giving up
+samples_per_student: 3            # Number of dataset samples shown to each student LLM
+
+# --- Feature flags ---
+use_rag: false                    # Augment concept selection with RAG
+rag_type: "web"                   # RAG source: "web" or "document"
+use_detractors: false             # Add distractor answer choices to MCQs
+use_compression: false            # Compress / deduplicate the final exam
+human_in_loop: false              # Pause for human review between generation steps
+use_raw_ts: false                 # Pass raw time-series values instead of rendered images
+
+# --- Output ---
+output_dir: "output"              # Directory for logs and generated exam files
+
+# --- Reproducibility ---
+# Controls Python random seed only; LLM sampling remains stochastic.
+seed: 42                          # Integer seed, or null to skip seeding

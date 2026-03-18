@@ -1,0 +1,11 @@
+I want to create time series exam testing model understanding of finance time series data.
+
+To load the data, use the provided ```user_dataset``` object.
+
+Given time series come from Yahoo Finance, include closing price of a stock. Interval between samples is 1 day.
+Make sure that the length of time series (total number of samples of one or two time series) do not excide 3000.
+
+
+Please make sure that exams cannot be answer without timeseries!
+
+Time series could include not only raw prices but also derived series such as returns, or data from other asset classes beyond stocks.
